@@ -1,0 +1,730 @@
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: auto !important; /* EKLENDI */
+}
+
+/* Açık mod için stil */
+body[data-mantine-color-scheme="light"] {
+  background-color: #f8f9fa;
+}
+
+/* Koyu mod için stil */
+body[data-mantine-color-scheme="dark"] {
+  background-color: #1A1B1E;
+}
+
+/* Koyu modda Paper bileşenleri için stil düzeltmesi */
+[data-mantine-color-scheme="dark"] .mantine-Paper-root {
+  background-color: #25262b !important;
+}
+
+/* Koyu mod ScrollArea için düzeltme */
+[data-mantine-color-scheme="dark"] .mantine-ScrollArea-viewport {
+  background-color: transparent !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Mantine v7 Form ve Input stillerini iyileştirme */
+input, button, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Koyu mod için DataTable stil düzeltmeleri */
+[data-mantine-color-scheme="dark"] .mantine-Table-root {
+  background-color: #25262b;
+}
+
+/* Koyu mod için arka plan rengi ve genel renk geçişi */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ================= BUTON DÜZELTMELERİ - DAHA DENGELİ ================= */
+.mantine-Button-root {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  min-height: 34px;
+  border-radius: 6px;
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: max-content;
+  overflow: visible;
+}
+
+.mantine-Button-label {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.mantine-Button-root svg {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  margin-right: 5px !important;
+  transform: none !important;
+}
+
+/* Roadmap buton düzeltmesi */
+.mantine-Card-root .mantine-Button-root {
+  width: 100% !important;
+  font-size: 0.85rem !important;
+  padding: 8px 12px !important;
+  white-space: normal !important;
+}
+
+/* Support sayfası buton düzeltmesi */
+.mantine-Container-root > .mantine-Group-root > .mantine-Group-root > .mantine-Button-root {
+  font-size: 0.85rem !important;
+  padding: 8px 12px !important;
+  white-space: normal !important;
+}
+
+/* Ayarlar buton düzeltmesi */
+.mantine-Stack-root > .mantine-Button-root {
+  font-size: 0.85rem !important;
+  padding: 8px 12px !important;
+  white-space: normal !important;
+}
+
+/* Mobil düzenlemeler */
+@media (max-width: 500px) {
+  .mantine-Button-root {
+    text-align: center;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+  }
+  
+  .mantine-Button-label {
+    text-align: center;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+  }
+}
+
+/* Buton section'ların boşlukları ve hizalamaları */
+.mantine-Button-section[data-position="left"] {
+  margin-right: 6px;
+}
+
+.mantine-Button-section[data-position="right"] {
+  margin-left: 6px;
+}
+
+/* TransactionDetails sayfasındaki buton grup düzeltmeleri */
+[data-mantine-color-scheme="dark"] .mantine-Group-root .mantine-Button-root {
+  background-color: #373A40;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Group-root .mantine-Button-root[data-variant="subtle"] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Group-root .mantine-Button-root[data-variant="subtle"]:hover {
+  background-color: rgba(55, 58, 64, 0.5);
+}
+
+/* Koyu mod buton varsayılan ve hover durumları */
+[data-mantine-color-scheme="dark"] .mantine-Button-root:not([data-variant="filled"]) {
+  border-color: #373A40;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Button-root:not([data-variant="filled"]):hover {
+  background-color: #373A40;
+}
+
+/* İşlem Detayları sayfasındaki butonlar için özel stiller */
+.mantine-Button-root[data-variant="outline"] {
+  border-width: 1px;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Button-root[data-variant="outline"] {
+  border-color: #4c5059;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Button-root[color="red"][data-variant="outline"] {
+  border-color: rgba(229, 62, 62, 0.5);
+  color: rgb(229, 62, 62);
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Button-root[color="red"][data-variant="outline"]:hover {
+  background-color: rgba(229, 62, 62, 0.1);
+}
+
+[data-mantine-color-scheme="light"] .mantine-Button-root[color="red"][data-variant="outline"] {
+  border-color: rgba(229, 62, 62, 0.5);
+  color: rgb(229, 62, 62);
+}
+
+[data-mantine-color-scheme="light"] .mantine-Button-root[color="red"][data-variant="outline"]:hover {
+  background-color: rgba(229, 62, 62, 0.1);
+}
+
+/* Koyu mod buton düzeltmeleri */
+[data-mantine-color-scheme="dark"] .mantine-Button-inner {
+  color: inherit;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Button-section,
+[data-mantine-color-scheme="dark"] .mantine-button-section {
+  color: inherit;
+}
+
+/* Buton boyutlarına göre özel stillemeler */
+.mantine-Button-root[data-size="xs"] {
+  font-size: 0.7rem !important;
+  padding: 4px 8px !important;
+  min-height: 26px !important;
+}
+
+.mantine-Button-root[data-size="sm"] {
+  font-size: 0.75rem !important;
+  padding: 6px 10px !important;
+  min-height: 30px !important;
+}
+
+.mantine-Button-root[data-size="md"] {
+  font-size: 0.85rem !important;
+  padding: 8px 12px !important;
+  min-height: 34px !important;
+}
+
+.mantine-Button-root[data-size="lg"] {
+  padding: 6px 12px;
+  font-size: 0.95rem;
+}
+
+.mantine-Button-root[data-size="xl"] {
+  padding: 8px 16px;
+  font-size: 1rem;
+}
+
+/* Buton section'larının boyutlar için özel spacing'i */
+.mantine-Button-root[data-size="xs"] .mantine-Button-section {
+  gap: 3px;
+}
+
+.mantine-Button-root[data-size="sm"] .mantine-Button-section {
+  gap: 4px;
+}
+
+.mantine-Button-root[data-size="md"] .mantine-Button-section {
+  gap: 6px;
+}
+
+.mantine-Button-root[data-size="lg"] .mantine-Button-section,
+.mantine-Button-root[data-size="xl"] .mantine-Button-section {
+  gap: 8px;
+}
+
+/* Buton grupları içindeki buton düzenlemeleri */
+.mantine-Group-root .mantine-Button-root {
+  margin-right: 0;
+}
+
+.mantine-Group-root .mantine-Button-root + .mantine-Button-root {
+  margin-left: 8px;
+}
+
+/* TransactionDetails butonları için kompakt görünüm */
+.mantine-Group-root .mantine-Button-root[data-variant="outline"],
+.mantine-Group-root .mantine-Button-root[data-variant="subtle"] {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+.mantine-Group-root .mantine-Button-root[data-variant="filled"] {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+/* Kart şeklindeki butonlar için özel stil */
+.mantine-Paper-root .mantine-Button-root {
+  min-width: auto;
+  padding: 8px;
+  height: auto;
+}
+
+/* İkon butonlar için ayarlar */
+.mantine-Button-root svg {
+  display: block;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+}
+
+/* TransactionDetails sayfası için buton düzenlemeleri */
+.mantine-Paper-root a[href^="/finance"] + .mantine-Title-root + .mantine-Group-root .mantine-Button-root,
+.mantine-Container-root .mantine-Group-root:first-of-type .mantine-Button-root {
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  min-height: auto;
+  height: auto;
+}
+
+/* İşlem detayları sayfasındaki büyük kartların içindeki butonlar */
+.mantine-Paper-root div[style*="flex-direction: column"] .mantine-Button-root {
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  min-height: auto;
+  height: auto;
+}
+
+/* İkon boyutları ve hizalama - spesifik düzeltme */
+.mantine-Container-root .mantine-Group-root .mantine-Button-root svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* TransactionDetails yazdır, düzenle ve sil butonları için özel stil */
+.mantine-Container-root .mantine-Group-root:has(.mantine-Button-root[color="red"]) .mantine-Button-root {
+  max-width: 120px;
+  padding: 3px 6px;
+}
+
+/* Butonların içindeki metinlerin taşmasını engelle */
+.mantine-Button-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Resimde görünen İşlem Detayları sayfasındaki büyük kart butonlar */
+.mantine-Group-root .mantine-Paper-root .mantine-Button-root,
+.mantine-Group-root .mantine-Paper-root a[href^="/finance"],
+.mantine-Grid-root .mantine-Paper-root .mantine-Button-root {
+  min-width: auto;
+  min-height: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  scale: 0.75;
+  transform-origin: center;
+}
+
+/* Buton kartları içindeki yazı formatı */
+.mantine-Group-root .mantine-Paper-root .mantine-Text-root,
+.mantine-Grid-root .mantine-Paper-root .mantine-Text-root {
+  font-size: 0.85rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Büyük buton ikonlarını küçültme */
+.mantine-Paper-root svg[width="100"],
+.mantine-Paper-root svg[height="100"] {
+  width: 64px !important;
+  height: 64px !important;
+}
+
+/* Butonlar arası boşlukları azaltma */
+.mantine-Group-root > .mantine-Paper-root {
+  margin: 5px;
+}
+
+/* Yazıların buton içinde düzgün görünmesi */
+.mantine-Paper-root .mantine-Stack-root,
+.mantine-Paper-root .mantine-Flex-root {
+  gap: 4px;
+}
+
+/* İşlem Detayları sayfasındaki butonlar için daha agresif düzeltmeler */
+/* Header grup düğmelerini küçültme */
+.mantine-Container-root > .mantine-Group-root > .mantine-Group-root > .mantine-Button-root {
+  transform: scale(0.8);
+  transform-origin: right center;
+  margin-left: -5px;
+}
+
+/* İlk satırdaki listeye dön butonunu küçültme */
+.mantine-Container-root > .mantine-Group-root > .mantine-Group-root:first-child > .mantine-Button-root {
+  transform: scale(0.8);
+  transform-origin: left center;
+  margin-right: -5px;
+}
+
+/* Yazdır, Düzenle ve Sil butonlarının ikonlarını küçültme */
+.mantine-Container-root > .mantine-Group-root > .mantine-Group-root > .mantine-Button-root .mantine-Button-section svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Kart butonlarının (Yazdır, Düzenle) boyutlarını küçültme */
+.mantine-Group-root > div[style] > .mantine-Paper-root {
+  transform: scale(0.8);
+  transform-origin: center;
+  margin: -10px;
+  border-radius: 8px;
+}
+
+/* Buton içi yazıların görünürlüğü */
+.mantine-Group-root > div[style] > .mantine-Paper-root .mantine-Text-root {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Footer düzeltmeleri */
+.mantine-AppShell-footer {
+  z-index: 10;
+  position: relative;
+  border-top: 1px solid #e9ecef;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-AppShell-footer {
+  border-top: 1px solid #2C2E33;
+}
+
+/* Sayfa içeriğinin footer tarafından kapanmaması için */
+.mantine-AppShell-main {
+  padding-bottom: 60px !important;
+  min-height: auto !important; /* calc(100vh - 60px) kaldırıldı */
+  position: relative;
+  z-index: 20;
+  overflow-y: visible !important; /* EKLENDI */
+}
+
+/* Footer yazısının boyutu ve yerleşimi */
+.mantine-AppShell-footer .mantine-Text-root {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Butonlar içindeki metinlerin doğru sığması için düzeltmeler */
+/* Metin sığma sorunlarını çözen genel düzenleme */
+.mantine-Button-root {
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+/* Uzun metni olan butonlar için özel düzenleme */
+.mantine-Button-root:has(.mantine-Button-label:not([data-truncate="false"])) {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* Roadmap sayfasındaki Önerilerinizi Gönderin butonu için düzeltme */
+.mantine-Card-root .mantine-Button-root {
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  letter-spacing: -0.2px;
+  white-space: normal;
+  height: auto;
+  line-height: 1.2;
+}
+
+/* Support - Yeni Destek Talebi butonu düzeltmesi */
+.mantine-Title-root + .mantine-Button-root,
+.mantine-Group-root > .mantine-Title-root + .mantine-Button-root {
+  min-width: max-content;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Settings sayfasındaki Ayarları Kaydet butonu için düzeltme */
+[style*="self: flex-end"] + .mantine-Button-root,
+.mantine-Button-root[style*="align-self: flex-end"] {
+  min-width: max-content;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Metin taşma sorunu olan butonlar için genel düzenleme */
+.mantine-Button-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Support list sayfasındaki buton düzeltmesi - tarayıcı uyumlu */
+.mantine-Group-root > .mantine-Button-root:has(.mantine-Button-section),
+.mantine-Group-root > .mantine-Button-root {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  letter-spacing: -0.3px;
+  min-width: fit-content;
+}
+
+/* Ayarları kaydet butonu için düzeltme - tarayıcı uyumlu */
+.mantine-Stack-root > .mantine-Button-root,
+.mantine-Container-root .mantine-Paper-root .mantine-Button-root[mt="xl"] {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  min-width: fit-content;
+}
+
+/* Küçük butonlar için genel düzeltme */
+.mantine-Button-root[size="xs"],
+.mantine-Button-root[size="sm"] {
+  height: auto;
+  min-height: 28px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  line-height: 1.2;
+}
+
+/* Küçük butonlar için metin boyutu düzeltme */
+.mantine-Button-root[size="xs"] .mantine-Button-label,
+.mantine-Button-root[size="sm"] .mantine-Button-label {
+  font-size: 0.8rem;
+}
+
+/* Solda ikonu olan butonlar için ek padding */
+.mantine-Button-root:has(.mantine-Button-section[data-position="left"]) {
+  padding-left: 10px;
+}
+
+/* Genel buton düzeltmeleri - daha agresif */
+.mantine-Button-root {
+  padding: 4px 10px !important;
+  font-size: 0.75rem !important;
+  white-space: normal !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  min-height: 30px !important;
+  letter-spacing: -0.2px !important;
+  max-width: 100% !important;
+  justify-content: center !important;
+}
+
+/* Buton içindeki metinler için düzeltme */
+.mantine-Button-label {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 0.75rem !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  display: inline-block !important;
+  width: 100% !important;
+}
+
+/* İkon boyutlarını küçültme */
+.mantine-Button-root svg {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  margin-right: 4px !important;
+}
+
+/* Roadmap sayfasındaki buton düzeltmesi */
+.mantine-Card-root .mantine-Button-root {
+  width: 100% !important;
+  font-size: 0.8rem !important;
+  padding: 8px 12px !important;
+}
+
+/* Support list sayfasındaki buton düzeltmesi */
+.mantine-Group-root > .mantine-Button-root:has(.mantine-Button-section),
+.mantine-Group-root > .mantine-Button-root {
+  font-size: 0.8rem !important;
+  padding: 8px 12px !important;
+  min-width: fit-content !important;
+}
+
+/* Ayarları kaydet butonu için düzeltme */
+.mantine-Stack-root > .mantine-Button-root,
+.mantine-Container-root .mantine-Paper-root .mantine-Button-root[mt="xl"] {
+  font-size: 0.85rem !important;
+  padding: 8px 12px !important;
+}
+
+/* İkonları çok küçük butonlardan kaldırma */
+@media (max-width: 500px) {
+  .mantine-Button-root .mantine-Button-section[data-position="left"] {
+    display: none !important;
+  }
+  
+  .mantine-Button-root {
+    padding: 5px 10px !important;
+    font-size: 0.75rem !important;
+    min-height: 28px !important;
+  }
+}
+
+/* Tüm tarayıcılara uyumlu CSS kuralları */
+.mantine-Group-root > .mantine-Button-root {
+  font-size: 0.8rem !important;
+  padding: 8px 12px !important;
+}
+
+.mantine-Container-root .mantine-Group-root .mantine-Button-root {
+  font-size: 0.8rem !important;
+}
+
+/* Support list için uyumlu kural */
+.mantine-Group-root > .mantine-Paper-root,
+.mantine-Group-root > div[style] > .mantine-Paper-root {
+  padding: 15px !important;
+}
+
+/* Ayarlar ve Profil sayfasındaki menü butonları için düzeltme */
+.mantine-Paper-root .mantine-Stack-root .mantine-Button-root,
+.mantine-Paper-root .mantine-SimpleGrid-root .mantine-Button-root {
+  white-space: nowrap !important;
+  width: 100% !important;
+  padding: 12px !important;
+  text-align: center !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+
+/* Ayarlar butonlarındaki ikon hizalaması */
+.mantine-Paper-root .mantine-Stack-root .mantine-Button-root .mantine-Button-section,
+.mantine-Paper-root .mantine-SimpleGrid-root .mantine-Button-root .mantine-Button-section {
+  margin-right: 8px !important;
+}
+
+/* Menü butonları için özel yazı boyutu */
+.mantine-Paper-root .mantine-Stack-root .mantine-Button-root .mantine-Button-label,
+.mantine-Paper-root .mantine-SimpleGrid-root .mantine-Button-root .mantine-Button-label {
+  font-size: 0.9rem !important;
+  white-space: nowrap !important;
+}
+
+/* Genel buton düzeltmesi - istisnalar dışında tek satır */
+.mantine-Button-root:not(.multiple-lines) {
+  white-space: normal;
+  min-width: max-content;
+  overflow: visible;
+}
+
+.mantine-Button-label:not(.allow-wrap) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  width: 100%;
+}
+
+/* Hesap Ayarları ve Veri Gizlilik menü butonları için düzeltme */
+.mantine-Button-root[data-variant="subtle"] {
+  min-height: 52px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  white-space: normal;
+  min-width: max-content;
+  overflow: visible;
+}
+
+.mantine-Button-root[data-variant="subtle"] .mantine-Button-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.mantine-Button-root[data-variant="subtle"] .mantine-Button-section[data-position="left"] {
+  margin-right: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* E-posta Adresimi Doğrula butonu düzeltmesi */
+.mantine-Button-root[data-variant="subtle"] .mantine-Button-section[data-position="left"] svg[stroke="#FD7E14"] {
+  color: #FD7E14 !important;
+}
+
+/* Hesabımı Dondur butonu düzeltmesi */
+.mantine-Button-root[data-variant="subtle"] .mantine-Button-section[data-position="left"] svg[stroke="#FA5252"] {
+  color: #FA5252 !important;
+}
+
+/* Kişisel Verilerimi Düzenle ve Gizlilik Politikası buton düzeltmeleri */
+.mantine-Button-root[data-variant="subtle"] .mantine-Button-section[data-position="left"] svg[stroke="#228BE6"] {
+  color: #228BE6 !important;
+}
+
+/* Tüm butonlar için metnin tek satırda görünmesi */
+.mantine-Button-root {
+  white-space: nowrap !important;
+}
+
+.mantine-Button-label {
+  white-space: nowrap !important;
+}
+
+/* Özel menü butonları için düzeltmeler */
+.mantine-Paper-root .mantine-Button-root[data-variant="subtle"] {
+  height: auto !important;
+  min-height: 52px !important;
+  padding: 10px 16px !important;
+  border-radius: 8px !important;
+  transition: background-color 0.2s ease-in-out !important;
+}
+
+/* Menü butonu metinleri için özel stil */
+.mantine-Paper-root .mantine-Button-root[data-variant="subtle"] .mantine-Button-label {
+  font-weight: 500 !important;
+  font-size: 0.95rem !important;
+}
+
+/* Menü butonlarına fare üzerindeyken hafif arka plan rengi */
+.mantine-Paper-root .mantine-Button-root[data-variant="subtle"]:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-mantine-color-scheme="dark"] .mantine-Paper-root .mantine-Button-root[data-variant="subtle"]:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* HTML ve Root elementi scroll düzeltmeleri */
+html {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+#root {
+  min-height: 100vh;
+  height: auto !important;
+  overflow-y: visible !important;
+}
